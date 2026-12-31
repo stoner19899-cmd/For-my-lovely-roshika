@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>One Question</title><link rel="stylesheet" href="style.css"></head>
+<body class="night"><main class="card question-card">
+  <p class="eyebrow reveal">03 / JUST ONE QUESTION</p><div class="heart reveal">♡</div>
+  <h1 class="reveal">Do you also<br><em>like me, Roshika?</em></h1>
+  <p class="lead reveal">There's no wrong answer. I just wanted to ask.</p>
+  <div class="choices reveal"><a class="button yes" href="yes.html">Yes ♡</a><button class="button no" id="noBtn" type="button">No</button></div>
+  <p class="tiny" id="hint">The “No” button is a little shy — but your answer is always yours.</p>
+  <a class="quiet-link" href="no.html">Or choose “No, thank you” here.</a>
+</main><div class="bottom-note">THANK YOU FOR READING</div>
+<script>
+const btn=document.getElementById('noBtn');
+let moves=0;
+btn.addEventListener('pointerenter',()=>{
+  if(moves>=3) return;
+  const dx=(Math.random()>.5?1:-1)*(65+Math.random()*65);
+  const dy=(Math.random()>.5?1:-1)*(25+Math.random()*55);
+  btn.style.transform=`translate(${dx}px, ${dy}px)`;
+  moves++;
+  if(moves===3) document.getElementById('hint').textContent='Okay, it has stopped running. You can choose honestly.';
+});
+btn.addEventListener('click',()=>location.href='no.html');
+</script><script>document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.animation=`softReveal .75s ${.12+i*.1}s both`;});</script></body></html>
